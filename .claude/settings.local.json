@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/pip list *)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(python -c \"import yaml; print\\('OK', yaml.__version__\\)\")",
+      "Bash(.venv/bin/python -c \"import yaml; print\\('OK', yaml.__version__\\)\")",
+      "Bash(.venv/bin/python -c \"import sys; print\\(sys.executable\\); print\\(sys.prefix\\)\")",
+      "Bash(.venv/bin/python agent_openrouter.py \"¿cuál es el estado actual de la planta?\")",
+      "Bash(.venv/bin/python -c ' *)"
+    ]
+  }
+}

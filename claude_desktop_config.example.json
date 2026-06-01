@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "planta-energia": {
+      "command": "/RUTA/ABSOLUTA/ai-layer/.venv/bin/python",
+      "args": ["/RUTA/ABSOLUTA/ai-layer/mcp_server.py"],
+      "env": {
+        "AI_LAYER_CONFIG": "/RUTA/ABSOLUTA/ai-layer/config.yaml"
+      }
+    }
+  }
+}

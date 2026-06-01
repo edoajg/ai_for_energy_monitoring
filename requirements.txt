@@ -1,0 +1,11 @@
+# Capa AI: ingestor + MCP server
+mcp>=1.2
+paho-mqtt==2.1.0
+PyYAML==6.0.2
+# Copiloto: agente + webhook de WhatsApp
+anthropic>=0.40
+flask>=3.0
+requests>=2.31
+python-dotenv>=1.0
+# Voz (STT/TTS) — opcional, solo si stt/tts backend = openai
+openai>=1.40

@@ -1,0 +1,65 @@
+# =============================================================================
+#  Configuración de la capa AI
+# =============================================================================
+mqtt:
+  host: localhost          # el broker del lab está expuesto en localhost:1883
+  port: 1883
+  topic: novofarma/+/+/datos   # el JSON consolidado que publica el bridge
+
+store:
+  db_path: ./planta.db     # time-series local (SQLite). Hace de "EMS" para el lab.
+
+plant:
+  name: novofarma
+
+alert:
+  i_h3_pct_threshold: 8.0  # 3er armónico: sobre esto = alerta de degradación
+  pf_min: 0.92             # factor de potencia bajo esto = penalización tarifaria
+  bucket_s: 2              # ventana para sumar la demanda total de planta
+
+# --- Copiloto: backend nativo Anthropic (lo usa agent.py) -------------------
+anthropic:
+  model: claude-sonnet-4-6   # mas barato: claude-haiku-4-5 · mejor: claude-opus-4-8
+  max_tokens: 1024
+
+# --- Copiloto: backends OpenAI-compatible (lo usa agent_openrouter.py) ------
+# GENERICO: cualquier gateway OpenAI-compatible (OpenRouter, OpenCode Zen, Ollama,
+# Vercel AI Gateway, etc.) se agrega como un bloque en 'backends' con:
+#   base_url     (requerido)
+#   model        (requerido)
+#   api_key_env  (nombre de la variable de entorno con la key; omitir para local sin auth)
+#aaa   headers      (opcional; headers estaticos, ej. atribucion de OpenRouter)
+# Elegis cual usar con 'backend' (o por entorno: LLM_BACKEND=opencode_zen). Cero codigo.
+llm:
+  backend: opencode_zen
+  max_tokens: 1024
+  backends:
+    openrouter:
+      base_url: https://openrouter.ai/api/v1
+      model: anthropic/claude-sonnet-4.5     # verifica el slug en openrouter.ai/models
+      api_key_env: OPENROUTER_API_KEY
+      # alternativas para evaluar tus candidatos locales antes de bajarlos:
+      #   meta-llama/llama-3.1-70b-instruct · qwen/qwen-2.5-72b-instruct · mistralai/mistral-large
+      # headers:                              # opcional (ranking de OpenRouter)
+      #   X-Title: Copiloto Energetico
+    opencode_zen:
+      base_url: https://opencode.ai/zen/v1
+      model: deepseek-v4-flash-free  # id exacto del catalogo de OpenCode Zen (GET /v1/models); sin prefijo opencode/
+      api_key_env: OPENCODE_API_KEY
+    ollama:
+      base_url: http://localhost:11434/v1
+      model: qwen2.5:7b                      # requiere: ollama pull qwen2.5:7b (debe soportar tools)
+      # sin api_key_env -> usa una key dummy que Ollama ignora
+
+whatsapp:
+  api_version: v21.0
+  reply_with_voice: false    # true = ademas responde con nota de voz (requiere TTS)
+
+stt:                         # transcripcion de notas de voz entrantes
+  backend: openai            # openai | none
+  model: whisper-1
+
+tts:                         # sintesis de la respuesta (solo si reply_with_voice: true)
+  backend: openai            # openai | none
+  model: tts-1
+  voice: alloy
